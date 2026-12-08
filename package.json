@@ -1,0 +1,9 @@
+{
+  "name": "inventaris-umkm-wr-tati",
+  "version": "1.0.0",
+  "description": "Sistem Informasi Manajemen Inventaris Berbasis Web - UMKM Wr Tati",
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "test": "node --test tests/transaksi_masuk.test.js"
+  }
+}

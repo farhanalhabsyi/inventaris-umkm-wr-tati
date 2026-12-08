@@ -8,3 +8,21 @@ export function validasiBarangMasuk({ tanggal, pemasokId, sku, jumlah }) {
   }
   return true;
 }
+
+export function prosesBarangMasuk(inventaris, logMutasi, transaksi) {
+  validasiBarangMasuk(transaksi);
+  const item = inventaris.find((b) => b.sku === transaksi.sku);
+  if (!item) throw new Error(`SKU ${transaksi.sku} tidak ditemukan.`);
+  item.stok += transaksi.jumlah;
+  const catatan = {
+    waktu: transaksi.tanggal,
+    jenis: "MASUK",
+    sku: transaksi.sku,
+    pemasokId: transaksi.pemasokId,
+    jumlah: transaksi.jumlah,
+    sisaAkhir: item.stok,
+    penginput: transaksi.penginput || "Staf",
+  };
+  logMutasi.push(catatan);
+  return catatan;
+}
